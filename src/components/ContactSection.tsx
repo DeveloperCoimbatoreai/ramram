@@ -164,9 +164,6 @@ export default function ContactSection() {
                     {SITE_CONFIG.addressLines.map((line) => (
                       <p key={line}>{line}</p>
                     ))}
-                    <p className="pt-1 text-xs font-normal text-bronze sm:text-sm">
-                      {SITE_CONFIG.landmark}
-                    </p>
                   </div>
                 </div>
               </a>
@@ -335,7 +332,7 @@ export default function ContactSection() {
                       onChange={(e) =>
                         setForm({ ...form, location: e.target.value })
                       }
-                      placeholder="e.g., Porur, Anna Nagar, Adyar, Chennai"
+                      placeholder="e.g., Guduvanchery, Tambaram, Chengalpattu, Chennai"
                       className="mt-2 w-full border-b border-charcoal/25 bg-transparent py-3 text-sm text-charcoal placeholder:text-stone focus:border-bronze focus:outline-none"
                     />
                     {errors.location && (

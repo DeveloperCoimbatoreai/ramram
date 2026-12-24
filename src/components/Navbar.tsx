@@ -8,25 +8,17 @@ import { ArrowUpRight, Menu, Phone, X } from "lucide-react";
 import { NAV_LINKS, SITE_CONFIG } from "@/data/site";
 
 export default function Navbar() {
-  const [visible, setVisible] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const updateVisibility = () => {
-      const heroEl = document.getElementById("home");
-      const threshold = heroEl
-        ? Math.max(heroEl.offsetHeight - 110, window.innerHeight * 0.78)
-        : window.innerHeight * 0.82;
-      setVisible(window.scrollY >= threshold);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 48);
     };
 
-    updateVisibility();
-    window.addEventListener("scroll", updateVisibility, { passive: true });
-    window.addEventListener("resize", updateVisibility, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", updateVisibility);
-      window.removeEventListener("resize", updateVisibility);
-    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
@@ -43,29 +35,47 @@ export default function Navbar() {
   return (
     <>
       <header
-        aria-hidden={!visible}
-        className={`fixed inset-x-0 top-0 z-50 border-b border-charcoal/10 bg-ivory/95 py-3.5 shadow-[0_4px_24px_rgba(23,23,23,0.06)] backdrop-blur-md transition-all duration-500 ease-out ${
-          visible
-            ? "translate-y-0 opacity-100 pointer-events-auto"
-            : "-translate-y-full opacity-0 pointer-events-none"
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-out ${
+          scrolled
+            ? "border-b border-charcoal/10 bg-ivory/95 py-3.5 shadow-[0_4px_24px_rgba(23,23,23,0.06)] backdrop-blur-md"
+            : "bg-gradient-to-b from-matte/70 via-matte/30 to-transparent py-5"
         }`}
       >
         <div className="editorial-container flex items-center justify-between gap-6">
-          {/* Original Brand Logo (Transparent PNG) */}
+          {/* Original Brand Emblem + Two-Line Wordmark */}
           <Link
             href="#home"
-            aria-label="KRISH INTERIOR & DESIGNER Home"
-            tabIndex={visible ? 0 : -1}
+            aria-label="RAM & RAM INTERIOR AND DESIGNER Home"
             className="group flex items-center gap-3 focus:outline-none"
           >
             <Image
-              src="/images/krish-logo.png"
-              alt="KRISH INTERIOR & DESIGNER Logo"
-              width={180}
-              height={54}
+              src="/images/ram-icon.png"
+              alt="RAM & RAM INTERIOR AND DESIGNER Logo"
+              width={56}
+              height={44}
               priority
-              className="h-9 w-auto object-contain sm:h-11"
+              className={`h-9 w-auto object-contain transition-all duration-500 sm:h-10 ${
+                scrolled
+                  ? "drop-shadow-none"
+                  : "drop-shadow-[0_2px_8px_rgba(255,255,255,0.45)]"
+              }`}
             />
+            <div className="flex flex-col leading-tight">
+              <span
+                className={`font-display text-lg font-semibold tracking-[0.04em] transition-colors duration-300 sm:text-xl ${
+                  scrolled ? "text-charcoal" : "text-ivory"
+                }`}
+              >
+                Ram &amp; Ram
+              </span>
+              <span
+                className={`text-[10px] font-medium uppercase tracking-[0.2em] transition-colors duration-300 sm:text-[11px] ${
+                  scrolled ? "text-bronze" : "text-sand"
+                }`}
+              >
+                Interior &amp; Designer
+              </span>
+            </div>
           </Link>
 
           {/* Desktop Navigation */}
@@ -77,8 +87,11 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                tabIndex={visible ? 0 : -1}
-                className="relative text-[13px] font-medium uppercase tracking-[0.16em] text-charcoal/85 transition-colors duration-300 after:absolute after:-bottom-1 after:left-0 after:h-[1px] after:w-0 after:bg-bronze after:transition-all after:duration-300 hover:text-charcoal hover:after:w-full"
+                className={`relative text-[13px] font-medium uppercase tracking-[0.16em] transition-colors duration-300 after:absolute after:-bottom-1 after:left-0 after:h-[1px] after:w-0 after:transition-all after:duration-300 hover:after:w-full ${
+                  scrolled
+                    ? "text-charcoal/85 hover:text-charcoal after:bg-bronze"
+                    : "text-ivory/90 hover:text-white after:bg-sand"
+                }`}
               >
                 {link.label}
               </Link>
@@ -89,8 +102,11 @@ export default function Navbar() {
           <div className="flex items-center gap-4">
             <Link
               href="#contact"
-              tabIndex={visible ? 0 : -1}
-              className="hidden items-center gap-2 border border-charcoal bg-charcoal px-5 py-2.5 text-[12px] font-medium uppercase tracking-[0.18em] text-ivory transition-all duration-300 hover:border-bronze hover:bg-bronze lg:inline-flex"
+              className={`hidden items-center gap-2 border px-5 py-2.5 text-[12px] font-medium uppercase tracking-[0.18em] transition-all duration-300 lg:inline-flex ${
+                scrolled
+                  ? "border-charcoal bg-charcoal text-ivory hover:border-bronze hover:bg-bronze"
+                  : "border-ivory/55 bg-ivory/10 text-ivory backdrop-blur-xs hover:border-ivory hover:bg-ivory hover:text-matte"
+              }`}
             >
               <span>Let&apos;s Talk</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -99,10 +115,13 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              tabIndex={visible ? 0 : -1}
               aria-label="Open menu"
               aria-expanded={mobileOpen}
-              className="inline-flex h-11 w-11 items-center justify-center border border-charcoal/20 text-charcoal transition-colors hover:bg-charcoal hover:text-ivory lg:hidden"
+              className={`inline-flex h-11 w-11 items-center justify-center border transition-colors lg:hidden ${
+                scrolled
+                  ? "border-charcoal/20 text-charcoal hover:bg-charcoal hover:text-ivory"
+                  : "border-ivory/40 text-ivory hover:bg-ivory hover:text-matte"
+              }`}
             >
               <Menu className="h-5 w-5" />
             </button>
@@ -121,13 +140,23 @@ export default function Navbar() {
             className="fixed inset-0 z-[60] flex flex-col justify-between bg-matte text-ivory"
           >
             <div className="editorial-container flex items-center justify-between py-5">
-              <Image
-                src="/images/krish-logo.png"
-                alt="KRISH INTERIOR & DESIGNER Logo"
-                width={168}
-                height={50}
-                className="h-9 w-auto object-contain drop-shadow-[0_1px_6px_rgba(255,255,255,0.35)]"
-              />
+              <div className="flex items-center gap-3">
+                <Image
+                  src="/images/ram-icon.png"
+                  alt="RAM & RAM INTERIOR AND DESIGNER Logo"
+                  width={52}
+                  height={40}
+                  className="h-9 w-auto object-contain drop-shadow-[0_1px_6px_rgba(255,255,255,0.35)]"
+                />
+                <div className="flex flex-col leading-tight">
+                  <span className="font-display text-lg font-semibold tracking-[0.04em] text-ivory">
+                    Ram &amp; Ram
+                  </span>
+                  <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-sand">
+                    Interior &amp; Designer
+                  </span>
+                </div>
+              </div>
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}

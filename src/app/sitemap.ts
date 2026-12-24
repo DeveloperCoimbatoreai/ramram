@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 export const dynamic = "force-static";
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://krishinteriors.in";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://ramram.demo5.site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

@@ -22,11 +22,11 @@ export default function Footer() {
           <div className="lg:col-span-5">
             <Link href="#home" className="inline-block">
               <Image
-                src="/images/krish-logo.png"
-                alt="KRISH INTERIOR & DESIGNER Logo"
+                src="/images/ram-logo.png"
+                alt="RAM & RAM INTERIOR AND DESIGNER Logo"
                 width={200}
                 height={60}
-                className="h-11 w-auto object-contain drop-shadow-[0_1px_8px_rgba(255,255,255,0.3)]"
+                className="h-14 w-auto object-contain drop-shadow-[0_1px_8px_rgba(255,255,255,0.3)]"
               />
             </Link>
             <p className="mt-5 max-w-sm text-sm font-light leading-relaxed text-stone">
@@ -70,9 +70,6 @@ export default function Footer() {
                 {SITE_CONFIG.addressLines.map((line) => (
                   <p key={line}>{line}</p>
                 ))}
-                <p className="pt-1 text-xs text-sand/90">
-                  {SITE_CONFIG.landmark}
-                </p>
               </a>
               <p>
                 <a
@@ -121,7 +118,7 @@ export default function Footer() {
           <p>
             &copy; {year} {SITE_CONFIG.name}. All rights reserved.
           </p>
-          <p>Porur, Chennai — Modular Kitchen &amp; Interior Design</p>
+          <p>Guduvanchery, Chennai — Modular Kitchen &amp; Interior Design</p>
         </div>
       </div>
     </footer>

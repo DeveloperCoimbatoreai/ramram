@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ShieldCheck, Sparkles } from "lucide-react";
+import { Award, Sparkles } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -32,7 +32,7 @@ export default function AboutSection() {
         y: 32,
         opacity: 0,
         duration: 0.9,
-        stagger: 0.1,
+        stagger: 0.08,
         ease: "power3.out",
         scrollTrigger: {
           trigger: sectionRef.current,
@@ -65,12 +65,12 @@ export default function AboutSection() {
     >
       <div className="editorial-container">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Editorial Left Column: Architectural Photography */}
+          {/* Editorial Left Column: Project Photography */}
           <div className="lg:col-span-5">
             <div className="about-image-mask relative aspect-[3/4] w-full overflow-hidden rounded-[10px] bg-sand/30">
               <Image
-                src="/images/about-studio.jpg"
-                alt="Curated residential dining and living transition with fluted walnut and travertine"
+                src="/images/projects/wardrobe-8.jpg"
+                alt="Custom navy blue and cream full-height wardrobe by Ram & Ram Interior and Designer"
                 fill
                 sizes="(max-width: 1024px) 100vw, 42vw"
                 className="object-cover"
@@ -78,11 +78,11 @@ export default function AboutSection() {
             </div>
             <div className="about-fade mt-4 flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-stone">
               <span>Studio Perspective</span>
-              <span>Material &amp; Proportion</span>
+              <span>Guduvanchery, Chennai</span>
             </div>
           </div>
 
-          {/* Editorial Right Column: Studio Narrative, Specialties & 5-Year Warranty */}
+          {/* Editorial Right Column: Narrative, Specialties & 20 Years Experience */}
           <div className="lg:col-span-7 lg:pl-6 lg:pt-4">
             <p className="about-fade mb-4 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.24em] text-bronze">
               <span className="inline-block h-[1px] w-8 bg-bronze" />
@@ -97,67 +97,66 @@ export default function AboutSection() {
               <p>
                 At{" "}
                 <strong className="font-medium text-charcoal">
-                  KRISH INTERIOR &amp; DESIGNER
+                  RAM &amp; RAM INTERIOR AND DESIGNER
                 </strong>
-                , we approach every interior as an architectural composition —
-                balancing refined aesthetics with purposeful, enduring
-                functionality. Based in Porur, Chennai, our studio specializes
-                in bespoke modular kitchens and complete residential and
-                commercial interiors.
+                , we bring over two decades of hands-on craftsmanship to Indian
+                residential and commercial interiors — balancing timeless
+                aesthetics with enduring daily functionality.
               </p>
               <p>
-                We believe great design is felt in quiet details: the alignment
-                of joinery, the warmth of natural light across stone, and the
-                ease with which a space adapts to daily life. Each project is
-                crafted collaboratively, translating your vision into an
-                environment that feels distinctly yours.
+                From bespoke modular kitchens and WPC cabinetry to intricately
+                detailed pooja rooms, full-height wardrobes, loft coverings, and
+                false ceilings, every space is tailored to your lifestyle and
+                built to last.
               </p>
             </div>
 
-            {/* Verified Core Specialties */}
+            {/* Verified Core Offerings Grid */}
             <div className="about-fade mt-10 border-t border-charcoal/12 pt-8">
               <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-bronze">
-                Core Specialties
+                Core Specializations
               </p>
-              <div className="mt-5 grid grid-cols-2 gap-x-8 gap-y-3.5 sm:grid-cols-2">
+              <ul className="mt-5 grid grid-cols-2 gap-x-8 gap-y-3.5 sm:grid-cols-2">
                 {SPECIALTIES.map((item) => (
-                  <div
+                  <li
                     key={item}
-                    className="flex items-center gap-3 border-b border-charcoal/10 pb-2.5 text-sm font-normal text-charcoal sm:text-[15px]"
+                    className="flex items-center gap-3 border-b border-charcoal/10 pb-3 text-sm font-medium tracking-[0.02em] text-charcoal sm:text-[15px]"
                   >
                     <span className="h-1.5 w-1.5 shrink-0 bg-bronze" />
                     <span>{item}</span>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
 
-            {/* 5 Year Warranty & Anti-Termite Wood Assurance */}
+            {/* 20 Years Experience & Anti-Termite Wood Assurance */}
             <div className="about-fade mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="flex items-center gap-4 border border-bronze/40 bg-[#FAF8F4] px-5 py-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-charcoal text-sand">
-                  <ShieldCheck className="h-5 w-5" />
+              <div className="flex items-start gap-4 border border-bronze/35 bg-[#FAF8F4] p-5">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-charcoal text-ivory">
+                  <Award className="h-5 w-5 text-sand" />
                 </span>
                 <div>
                   <p className="font-display text-2xl font-medium tracking-tight text-charcoal">
-                    5 Year Warranty*
+                    20 Years Experience
                   </p>
-                  <p className="text-xs font-light text-charcoal/70">
-                    Assured craftsmanship &amp; hardware durability
+                  <p className="mt-1 text-xs font-light leading-relaxed text-charcoal/75">
+                    Two decades of trusted interior design, custom joinery, and
+                    on-time execution across Chennai.
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 border border-charcoal/15 bg-[#FAF8F4] px-5 py-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-bronze text-ivory">
+              <div className="flex items-start gap-4 border border-charcoal/15 bg-[#FAF8F4] p-5">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-bronze/15 text-bronze">
                   <Sparkles className="h-5 w-5" />
                 </span>
                 <div>
                   <p className="font-display text-2xl font-medium tracking-tight text-charcoal">
                     Anti-Termite Wood
                   </p>
-                  <p className="text-xs font-light text-charcoal/70">
-                    Moisture-resistant WPC &amp; treated timber
+                  <p className="mt-1 text-xs font-light leading-relaxed text-charcoal/75">
+                    Moisture-resistant WPC and termite-protected engineered
+                    boards built for Indian climates.
                   </p>
                 </div>
               </div>

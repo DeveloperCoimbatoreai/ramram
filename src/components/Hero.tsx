@@ -9,10 +9,24 @@ import { SITE_CONFIG } from "@/data/site";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const HERO_TRACK_ITEMS = [
+  "Modular Kitchen",
+  "Wardrobes & Study Units",
+  "Pooja Room",
+  "WPC Kitchen",
+  "Loft Covering",
+  "WPC Door",
+  "False Ceiling",
+  "20 Years Experience",
+  "Anti-Termite Wood",
+];
+
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const trackWrapperRef = useRef<HTMLDivElement>(null);
+  const trackInnerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia(
@@ -50,6 +64,34 @@ export default function Hero() {
           },
         });
       }
+
+      // Continuous auto-scroll marquee loop on inner track
+      if (trackInnerRef.current) {
+        gsap.to(trackInnerRef.current, {
+          xPercent: -50,
+          duration: 28,
+          repeat: -1,
+          ease: "none",
+        });
+      }
+
+      // Scroll-scrubbed horizontal shift layered on outer track wrapper
+      if (trackWrapperRef.current && sectionRef.current) {
+        gsap.fromTo(
+          trackWrapperRef.current,
+          { xPercent: 0 },
+          {
+            xPercent: -18,
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.8,
+            },
+          }
+        );
+      }
     }, sectionRef);
 
     return () => ctx.revert();
@@ -59,7 +101,7 @@ export default function Hero() {
     <section
       id="home"
       ref={sectionRef}
-      className="relative flex min-h-[100svh] w-full items-end overflow-hidden bg-matte"
+      className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-matte"
     >
       {/* Full-bleed 4K Looping Architectural Video Background */}
       <div
@@ -84,7 +126,7 @@ export default function Hero() {
       {/* Refined Editorial Readability Scrim */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-matte/85 via-matte/35 to-matte/25"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-matte/90 via-matte/35 to-matte/30"
       />
       <div
         aria-hidden="true"
@@ -92,7 +134,7 @@ export default function Hero() {
       />
 
       {/* Editorial Content Grid */}
-      <div className="editorial-container relative z-10 pb-14 pt-24 sm:pb-20 lg:pb-24">
+      <div className="editorial-container relative z-10 pb-10 pt-32 sm:pb-14 lg:pb-16">
         <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <p className="hero-reveal mb-5 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.26em] text-sand sm:text-xs">
@@ -131,14 +173,6 @@ export default function Hero() {
 
           {/* Right-side Architectural Scroll Cue */}
           <div className="hero-reveal hidden flex-col items-end justify-end gap-6 lg:col-span-4 lg:flex">
-            <div className="border-l border-ivory/25 pl-5 text-right">
-              <p className="text-[11px] uppercase tracking-[0.22em] text-sand">
-                Studio Location
-              </p>
-              <p className="mt-1 text-sm font-light text-ivory/85">
-                {SITE_CONFIG.addressShort}
-              </p>
-            </div>
             <Link
               href="#about"
               aria-label="Scroll to About the Studio"
@@ -147,6 +181,42 @@ export default function Hero() {
               <span>Scroll to Explore</span>
               <ArrowDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-1" />
             </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Hero Footer: Auto-Scrolling + Scroll-Scrubbed Horizontal Track */}
+      <div
+        aria-label="Core Interior Specializations"
+        className="relative z-10 w-full overflow-hidden border-t border-ivory/15 bg-matte/50 py-4 backdrop-blur-xs"
+      >
+        <div ref={trackWrapperRef} className="will-change-transform">
+          <div
+            ref={trackInnerRef}
+            className="flex w-max items-center whitespace-nowrap will-change-transform"
+          >
+            {[0, 1].map((dup) => (
+              <div
+                key={dup}
+                aria-hidden={dup === 1}
+                className="flex shrink-0 items-center gap-8 pr-8 sm:gap-12 sm:pr-12"
+              >
+                {HERO_TRACK_ITEMS.map((item) => (
+                  <div
+                    key={`${dup}-${item}`}
+                    className="flex items-center gap-8 sm:gap-12"
+                  >
+                    <span className="text-[11px] font-medium uppercase tracking-[0.26em] text-ivory/85 sm:text-xs">
+                      {item}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="inline-block h-1.5 w-1.5 rotate-45 bg-bronze"
+                    />
+                  </div>
+                ))}
+              </div>
+            ))}
           </div>
         </div>
       </div>
