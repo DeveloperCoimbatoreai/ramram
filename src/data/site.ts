@@ -26,7 +26,11 @@ export const NAV_LINKS = [
   { label: "Contact", href: "#contact" },
 ] as const;
 
-export type ProjectCategory = "All" | "Wardrobes & Study" | "Pooja Units";
+export type ProjectCategory =
+  | "All"
+  | "Wardrobes & Study"
+  | "Living & TV Units"
+  | "Pooja Units";
 
 export interface ProjectItem {
   id: string;
@@ -42,6 +46,7 @@ export interface ProjectItem {
 export const PROJECT_CATEGORIES: ProjectCategory[] = [
   "All",
   "Wardrobes & Study",
+  "Living & TV Units",
   "Pooja Units",
 ];
 
@@ -74,13 +79,13 @@ const PROJECT_SEEDS: Array<Omit<ProjectItem, "id">> = [
       "Sleek white hinged wardrobe with chevron groove lines, alternating grey-and-white loft shutters, and custom under-window cabinetry.",
   },
   {
-    category: "Pooja Units",
-    title: "Gold-Inlay Ivory Ganesha Pooja Mandir",
-    subtitle: "Gopuram Crown, Om & Swastik CNC Detailing",
-    scope: "Bespoke Pooja Unit & Foyer Integration",
-    image: "/images/projects/pooja-4.jpg",
+    category: "Living & TV Units",
+    title: "Illuminated CNC Jali & Display Partition Arch",
+    subtitle: "Backlit Leaf Cutwork, Fluted Wood & Curio Niches",
+    scope: "Living-Dining Partition & Custom Lighting",
+    image: "/images/projects/partition-arch.jpg",
     description:
-      "Refined ivory pooja unit featuring metallic gold Ganesha artwork, hanging bell motifs, Om and Swastik emblems, and a stepped teakwood crown.",
+      "Architectural living-to-dining partition arch combining backlit CNC leaf jali panels, fluted wood bases, and warm-lit display niches.",
   },
   {
     category: "Wardrobes & Study",
@@ -128,13 +133,13 @@ const PROJECT_SEEDS: Array<Omit<ProjectItem, "id">> = [
       "Cheerful mustard yellow and white wardrobe wall with full-height loft cabinets and an open-shelf study desk.",
   },
   {
-    category: "Pooja Units",
-    title: "Teakwood & Frosted Glass Kalash Pooja Unit",
-    subtitle: "Shankh, Chakra, Ganesha & Kalash Etching",
-    scope: "Freestanding Teakwood Pooja Cabinet",
-    image: "/images/projects/pooja-5.jpg",
+    category: "Living & TV Units",
+    title: "Fluted Teakwood Floating TV Unit",
+    subtitle: "Vertical Timber Slats, Tall Shelving & Drawers",
+    scope: "Living Room TV Wall & Storage Console",
+    image: "/images/projects/tv-unit-teak.jpg",
     description:
-      "Warm teakwood pooja unit with frosted glass panels etched with Ganesha, Shankh, Chakra, Kalash, and diya motifs plus lower storage.",
+      "Warm teakwood entertainment wall featuring vertical fluted paneling, a floating multi-drawer console, and a vertical side display tower.",
   },
   {
     category: "Wardrobes & Study",
@@ -164,13 +169,13 @@ const PROJECT_SEEDS: Array<Omit<ProjectItem, "id">> = [
       "Modern matte grey and mustard pooja cabinet with CNC-cut Ganesha, Om, and Swastik detailing and convenient lower drawers.",
   },
   {
-    category: "Pooja Units",
-    title: "Gopuram-Top White & Walnut Pooja Mandir",
-    subtitle: "Hanging Brass Bells & Diya Cutwork",
-    scope: "Full-Height Pooja Mandir with Storage",
-    image: "/images/projects/pooja-3.jpg",
+    category: "Living & TV Units",
+    title: "Glossy Ivory & Fluted Grey TV Console",
+    subtitle: "Gold-Trimmed Drawers & Full-Height Display Column",
+    scope: "Contemporary TV Unit & Wall Panelling",
+    image: "/images/projects/tv-unit-ivory.jpg",
     description:
-      "Traditional stepped gopuram pooja mandir in crisp white and dark walnut with real hanging brass bells and Ganesha-diya door cutwork.",
+      "High-gloss ivory TV backdrop framed by grey fluted panels, a tall side shelving unit, and floating drawers with gold accents.",
   },
 ];
 

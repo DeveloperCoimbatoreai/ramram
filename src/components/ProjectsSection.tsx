@@ -8,7 +8,10 @@ import {
   ChevronLeft,
   ChevronRight,
   Maximize2,
+  RotateCcw,
   X,
+  ZoomIn,
+  ZoomOut,
 } from "lucide-react";
 import {
   FEATURED_PROJECTS,
@@ -70,6 +73,11 @@ function buildLayout(total: number): Tile[] {
 export default function ProjectsSection() {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [zoom, setZoom] = useState(1);
+
+  const handleZoomIn = () => setZoom((z) => Math.min(2.5, Number((z + 0.25).toFixed(2))));
+  const handleZoomOut = () => setZoom((z) => Math.max(1, Number((z - 0.25).toFixed(2))));
+  const handleZoomReset = () => setZoom(1);
 
   const filteredProjects = useMemo(
     () =>
@@ -87,6 +95,7 @@ export default function ProjectsSection() {
     selectedIndex !== null ? filteredProjects[selectedIndex] ?? null : null;
 
   const handlePrev = useCallback(() => {
+    setZoom(1);
     setSelectedIndex((prev) =>
       prev === null
         ? null
@@ -95,12 +104,14 @@ export default function ProjectsSection() {
   }, [filteredProjects.length]);
 
   const handleNext = useCallback(() => {
+    setZoom(1);
     setSelectedIndex((prev) =>
       prev === null ? null : (prev + 1) % filteredProjects.length
     );
   }, [filteredProjects.length]);
 
   const handleClose = useCallback(() => {
+    setZoom(1);
     setSelectedIndex(null);
   }, []);
 
@@ -300,43 +311,81 @@ export default function ProjectsSection() {
               onClick={(e) => e.stopPropagation()}
               className="relative flex max-h-[92svh] w-full max-w-5xl flex-col overflow-hidden rounded-[10px] bg-ivory text-charcoal shadow-2xl"
             >
-              {/* Top Bar: Counter + Close */}
-              <div className="flex items-center justify-between border-b border-charcoal/10 bg-ivory px-4 py-3 sm:px-6">
+              {/* Top Bar: Counter + Zoom Controls + Close */}
+              <div className="flex items-center justify-between gap-3 border-b border-charcoal/10 bg-ivory px-4 py-3 sm:px-6">
                 <div className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.2em] text-bronze">
                   <span>
                     {String(selectedIndex + 1).padStart(2, "0")} /{" "}
                     {String(filteredProjects.length).padStart(2, "0")}
                   </span>
                   <span className="text-charcoal/30">|</span>
-                  <span className="text-charcoal/80">
+                  <span className="hidden text-charcoal/80 sm:inline">
                     {selectedProject.category}
                   </span>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={handleClose}
-                  aria-label="Close preview"
-                  className="flex h-9 w-9 items-center justify-center border border-charcoal/15 text-charcoal transition-colors hover:border-charcoal hover:bg-charcoal hover:text-ivory"
-                >
-                  <X className="h-4 w-4" />
-                </button>
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <button
+                    type="button"
+                    onClick={handleZoomOut}
+                    disabled={zoom <= 1}
+                    aria-label="Zoom out"
+                    className="flex h-9 w-9 items-center justify-center border border-charcoal/15 text-charcoal transition-colors hover:border-charcoal hover:bg-charcoal hover:text-ivory disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    <ZoomOut className="h-4 w-4" />
+                  </button>
+                  <span className="min-w-[46px] text-center text-[11px] font-medium tracking-[0.1em] text-charcoal/80">
+                    {Math.round(zoom * 100)}%
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleZoomIn}
+                    disabled={zoom >= 2.5}
+                    aria-label="Zoom in"
+                    className="flex h-9 w-9 items-center justify-center border border-charcoal/15 text-charcoal transition-colors hover:border-charcoal hover:bg-charcoal hover:text-ivory disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    <ZoomIn className="h-4 w-4" />
+                  </button>
+                  {zoom > 1 && (
+                    <button
+                      type="button"
+                      onClick={handleZoomReset}
+                      aria-label="Reset zoom"
+                      className="flex h-9 w-9 items-center justify-center border border-charcoal/15 text-charcoal transition-colors hover:border-charcoal hover:bg-charcoal hover:text-ivory"
+                    >
+                      <RotateCcw className="h-3.5 w-3.5" />
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={handleClose}
+                    aria-label="Close preview"
+                    className="ml-1 flex h-9 w-9 items-center justify-center border border-charcoal/15 text-charcoal transition-colors hover:border-charcoal hover:bg-charcoal hover:text-ivory"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
 
-              {/* Main Image Container (flexible height, never clips modal) */}
-              <div className="relative h-[48svh] min-h-[240px] w-full bg-matte sm:h-[58svh]">
-                <Image
-                  src={selectedProject.image}
-                  alt={selectedProject.title}
-                  fill
-                  sizes="(max-width: 1280px) 100vw, 1024px"
-                  style={
-                    selectedProject.objectPosition
-                      ? { objectPosition: selectedProject.objectPosition }
-                      : undefined
-                  }
-                  className="object-cover"
-                />
+              {/* Main Image Container (object-contain shows full image without cropping, scrollable when zoomed) */}
+              <div className="relative h-[52svh] min-h-[260px] w-full overflow-auto bg-matte sm:h-[62svh]">
+                <div className="flex min-h-full min-w-full items-center justify-center p-2 sm:p-4">
+                  <div
+                    className="relative h-[48svh] w-full transition-transform duration-300 ease-out sm:h-[58svh]"
+                    style={{
+                      transform: `scale(${zoom})`,
+                      transformOrigin: "center center",
+                    }}
+                  >
+                    <Image
+                      src={selectedProject.image}
+                      alt={selectedProject.title}
+                      fill
+                      sizes="(max-width: 1280px) 100vw, 1024px"
+                      className="object-contain"
+                    />
+                  </div>
+                </div>
 
                 {/* Mobile Overlay Prev/Next Controls */}
                 <button
